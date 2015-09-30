@@ -4,7 +4,7 @@ In this article we look at the minimum tasks required to connect your applicatio
 
 The following is a screenshot of the send mail page.
 
-![Office 365 ASP.NET MVC sample screenshot](./images/O365AspNetMVCSendMailPageScreenshot.png)
+![Office 365 ASP.NET MVC sample screenshot]](./README assets/O365AspNetMVCSendMailPageScreenshotWiki.png)
 
 ## Overview
 
@@ -41,7 +41,7 @@ The Azure AD Authentication Library (ADAL) for .NET enables client application d
 
 The following is a screenshot of the home page.
 
-![Office 365 ASP.NET MVC sample screenshot](./images/O365AspNetMVCHomePageScreenshot.png)
+![Office 365 ASP.NET MVC sample screenshot](./README assets/O365AspNetMVCHomePageScreenshotWiki.png)
 
 The authentication flow can be broken down to two basic steps:
 
