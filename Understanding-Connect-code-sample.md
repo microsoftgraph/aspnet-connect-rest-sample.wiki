@@ -4,7 +4,7 @@ In this article we look at the minimum tasks required to connect your applicatio
 
 The following is a screenshot of the send mail page.
 
-![Office 365 ASP.NET MVC sample screenshot]](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect/blob/master/README assets/O365AspNetMVCSendMailPageScreenshotWiki.png)
+![Office 365 ASP.NET MVC sample screenshot](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect/blob/master/README assets/O365AspNetMVCSendMailPageScreenshotWiki.png)
 
 ## Overview
 
