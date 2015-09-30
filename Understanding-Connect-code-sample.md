@@ -1,6 +1,6 @@
 # Call the Office 365 unified API in an ASP.NET MVC app (preview)
 
-In this article we look at the minimum tasks required to connect your application to Office 365 and call the unified API. 
+In this article we look at the minimum tasks required to connect your application to Office 365 and call the unified API. We will explain the main concepts that you have to implement in your app.
 
 The following is a screenshot of the send mail page.
 
