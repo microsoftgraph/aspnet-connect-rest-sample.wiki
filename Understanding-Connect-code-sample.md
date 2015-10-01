@@ -327,7 +327,7 @@ We invite you to explore our other ASP.NET samples on [GitHub](https://github.co
 
 ## Additional resources
 
--  [Office 365 ASP.NET MVC Connect sample using unified API in an ASP.NET MVC](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect)
+-  [Office 365 ASP.NET MVC Connect sample using unified API](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect)
 -  [Office Dev Center](http://dev.office.com) 
 -  [Office 365 unified API reference](https://msdn.microsoft.com/office/office365/howto/office-365-unified-api-reference)
 
