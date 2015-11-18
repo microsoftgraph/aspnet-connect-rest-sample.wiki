@@ -1,30 +1,30 @@
-# Call the Office 365 unified API in an ASP.NET MVC app (preview)
+# Call the Microsoft Graph in an ASP.NET MVC app 
 
-In this article we look at the minimum tasks required to connect your application to Office 365 and call the unified API. We will explain the main concepts that you have to implement in your app.
+In this article we look at the minimum tasks required to connect your application to Office 365 and call Microsoft Graph (previously called Office 365 unified API). We will explain the main concepts that you have to implement in your app.
 
 The following is a screenshot of the send mail page.
 
-![Office 365 ASP.NET MVC sample screenshot](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect/blob/master/README assets/O365AspNetMVCSendMailPageScreenshotWiki.png)
+![Office 365 ASP.NET MVC sample screenshot](https://github.com/OfficeDev/O365-AspNetMVC-Microsoft-Graph-Connect/blob/master/README assets/O365AspNetMVCSendMailPageScreenshotWiki.png)
 
 ## Overview
 
-To call the Office 365 unified API, you have to complete the following tasks.
+To call the Microsoft Graph API, you have to complete the following tasks.
 
 1. [Register the application in Azure Active Directory](#register)
 2. [Authenticate a user and get an access token by calling methods on the Azure AD Authentication Library for .NET. (ADAL)](#auth)
 3. [Use ADAL to get an access token](#accessToken)
-4. [Use the access token in a request to the Office 365 unified API](#request) 
+4. [Use the access token in a request to the Microsoft Graph API](#request) 
 5. [Disconnect session](#logout) 
 
 <a name="register"></a>
 ## Register the application in Azure Active Directory
 
-Before you can start working with Office 365, you need to register your application in Azure Active Directory and set permissions to use Office 365 unified API services.
+Before you can start working with Office 365, you need to register your application in Azure Active Directory and set permissions to use Microsoft Graph API services.
 
 See [Register your browser-based web app with the Azure Management Portal](https://msdn.microsoft.com/office/office365/HowTo/add-common-consent-manually#bk_RegisterWebApp) for instructions, and keep in mind the following details.
 
 * Make sure to specify http://localhost:55065/ as the **Sign-on URL**.
-* After you register the application, [configure the **Delegated permissions**](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect/wiki/Grant-permissions-to-the-Connect-application-in-Azure) that your Angular app requires. The Connect sample requires the **Send mail as signed-in user** permission.
+* After you register the application, [configure the **Delegated permissions**](https://github.com/OfficeDev/O365-AspNetMVC-Microsoft-Graph-Connect/wiki/Grant-permissions-to-the-Connect-application-in-Azure) that your Angular app requires. The Connect sample requires the **Send mail as signed-in user** permission.
 
 Take note of the following values in the **Configure** page of your Azure application because you need these values to configure in your app.
 
@@ -41,7 +41,7 @@ The Azure AD Authentication Library (ADAL) for .NET enables client application d
 
 The following is a screenshot of the home page.
 
-![Office 365 ASP.NET MVC sample screenshot](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect/blob/master/README assets/O365AspNetMVCHomePageScreenshotWiki.png)
+![Office 365 ASP.NET MVC sample screenshot](https://github.com/OfficeDev/O365-AspNetMVC-Microsoft-Graph-Connect/blob/master/README assets/O365AspNetMVCHomePageScreenshotWiki.png)
 
 The authentication flow can be broken down to two basic steps:
 
@@ -118,12 +118,12 @@ The Authorize action mentioned in the redirect URL action looks like this.
 >  Note:  For more information about authorization flow, see [Authorization Code Grant Flow] (https://msdn.microsoft.com/en-US/library/azure/dn645542.aspx)
 
 <a name="request"></a>
-## Use the access token in a request to the Office 365 unified API
-After the user signs-in, the Connect sample shows the user an activity for sending a mail message.  With an access token, your app can make authenticated requests to the Office 365 unified API. 
+## Use the access token in a request to the Microsoft Graph API
+After the user signs-in, the Connect sample shows the user an activity for sending a mail message.  With an access token, your app can make authenticated requests to the Microsoft Graph API. 
 
 For example the UnifiedApiHelper.cs file contains the code that:
 
-1)  Get information about the current login user.  The ``GetUserInfoAsync`` method takes a single argument (access token value) to make a call to **https://graph.microsoft.com/beta/me** to get information about the current login user.
+1)  Get information about the current login user.  The ``GetUserInfoAsync`` method takes a single argument (access token value) to make a call to **https://graph.microsoft.com/v1.0/me** to get information about the current login user.
 
  ```c#
  
@@ -158,7 +158,7 @@ For example the UnifiedApiHelper.cs file contains the code that:
 
 
 
-2)  Construct and send the message that the logged in user wants to send via email. The ``SendMessageAsync`` method constructs and sends a POST request to the **https://graph.microsoft.com/beta/me/sendmail** resource URL, using the access token value as one of the arguments. 
+2)  Construct and send the message that the logged in user wants to send via email. The ``SendMessageAsync`` method constructs and sends a POST request to the **https://graph.microsoft.com/v1.0/me/microsoft.graph.sendmail** resource URL, using the access token value as one of the arguments. 
 
 
 ```c#
@@ -205,7 +205,7 @@ The  ``MessageController.cs `` file contains code that manages email messages. F
             // After Index method renders the View, user clicks Send Mail, which comes in here.
             EnsureUser(ref userInfo);
 
-            // Send email using O365 unified API.
+            // Send email using Microsoft Graph API.
             var sendMessageResult = await UnifiedApiHelper.SendMessageAsync(
                 (string)Session[SessionKeys.Login.AccessToken],  
                 GenerateEmail(userInfo));
@@ -256,7 +256,7 @@ The ``CreateEmailObject`` method creates the email object in the required reques
 
 ```
 
-Another task is to construct a valid JSON message string and send it to the ``me/sendmail`` endpoint using an HTTP POST request. Since the email body is to be sent as an HTML document, the request sets the ``ContentType`` value of the email message to HTML, and encodes the content as JSON for the HTTP POST request. The UnifiedApiMessageModels.cs file contains the data or schema contracts between this app and the Office 365 unified API server. 
+Another task is to construct a valid JSON message string and send it to the ``me/microsoft.graph.sendmail`` endpoint using an HTTP POST request. Since the email body is to be sent as an HTML document, the request sets the ``ContentType`` value of the email message to HTML, and encodes the content as JSON for the HTTP POST request. The UnifiedApiMessageModels.cs file contains the data or schema contracts between this app and the Microsoft Graph API server. 
  
 
 
@@ -322,12 +322,10 @@ The **Logout** method (see HomeController.cs file) shows how this is done.
 ```
 
 ##Next steps
-The Office 365 unified API is a very powerful, unifying API that can be used to interact with all kinds of Microsoft data. Check out the [Office 365 unified API reference](https://msdn.microsoft.com/office/office365/howto/office-365-unified-api-reference) to explore what else you can accomplish with the unified API in an ASP.NET MVC. 
+Microsoft Graph is a very powerful, unifying API that can be used to interact with all kinds of Microsoft data. Check out the [Microsoft Graph API reference](http://graph.microsoft.io/docs/api-reference/v1.0) to explore what else you can accomplish with the Microsoft Graph API in an ASP.NET MVC. 
 We invite you to explore our other ASP.NET samples on [GitHub](https://github.com/OfficeDev?utf8=%E2%9C%93&query=-asp).
 
 ## Additional resources
 
--  [Office 365 ASP.NET MVC Connect sample using unified API](https://github.com/OfficeDev/O365-AspNetMVC-Unified-API-Connect)
--  [Office Dev Center](http://dev.office.com) 
--  [Office 365 unified API reference](https://msdn.microsoft.com/office/office365/howto/office-365-unified-api-reference)
-
+* [Microsoft Graph documentation](http://graph.microsoft.io)
+* [Microsoft Graph API References](http://graph.microsoft.io/docs/api-reference/v1.0)
