@@ -1,1 +1,1 @@
-To learn how to call Microsoft Graph API, see [Call Microsoft Graph in an ASP.NET MVC app](https://graph.microsoft.io/docs/platform/aspnetmvc)
+To learn how to call Microsoft Graph API, see [Call Microsoft Graph in an ASP.NET MVC app](https://graph.microsoft.io/docs/platform/aspnetmvc).
